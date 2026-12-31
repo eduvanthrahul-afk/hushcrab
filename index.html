@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hushcrab: secrets only you can read</title>
+<meta name="description" content="Self-hosted secrets manager for teams. API keys and environment variables are encrypted before they reach the server. Pay once, no subscription.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-226 -271 452 452'%3E%3Cg fill='%230b3d2e' stroke='%23fff' stroke-width='7' stroke-linejoin='round'%3E%3Cpath d='M201.6 3.1Q206.5 17.2 213.5 34.1L214.5 33.9Q212.7 15.6 210.4 0.9Z'/%3E%3Cpath d='M166.5 -28.9Q181.7 -12.5 202.7 5.1L209.3 -1.1Q192.9 -23.1 177.5 -39.1Z'/%3E%3Cpath d='M138.8 -38.1Q151.8 -31.3 169.4 -27.5L174.6 -40.5Q159.2 -49.9 145.2 -53.9Z'/%3E%3Cpath d='M89.1 -4.8Q116 -17.7 146.1 -38.6L137.9 -53.4Q104.2 -39.1 78.9 -23.2Z'/%3E%3C/g%3E%3Cg fill='%230b3d2e' stroke='%23fff' stroke-width='7' stroke-linejoin='round'%3E%3Cpath d='M201.5 56Q202.8 72.2 205.5 92L206.5 92Q209.2 72.2 210.5 56Z'/%3E%3Cpath d='M173.6 17.9Q185.1 37 202.2 58.4L209.8 53.6Q198.3 28.8 186.4 10.1Z'/%3E%3Cpath d='M145.3 1.1Q158 11.3 176.1 19.8L183.9 8.2Q169 -5.3 154.7 -13.1Z'/%3E%3Cpath d='M90 16.3Q118.2 12.6 151.6 2.3L148.4 -14.3Q113.6 -11.4 86 -4.3Z'/%3E%3C/g%3E%3Cg fill='%230b3d2e' stroke='%23fff' stroke-width='7' stroke-linejoin='round'%3E%3Cpath d='M173.6 97Q171.3 112.6 169.5 131.9L170.5 132.1Q177.5 114 182.4 99Z'/%3E%3Cpath d='M155 58.7Q162 77.7 173.8 99.6L182.2 96.4Q176.4 72.1 169 53.3Z'/%3E%3Cpath d='M132 38Q141.7 49.9 157.1 60.9L166.9 51.1Q155.9 35.7 144 26Z'/%3E%3Cpath d='M78.9 36.4Q104.8 40.9 137.1 40.5L138.9 23.5Q107.4 16.5 81.1 15.6Z'/%3E%3C/g%3E%3Cg fill='%230b3d2e' stroke='%23fff' stroke-width='7' stroke-linejoin='round'%3E%3Cpath d='M126 124Q120.8 137.2 115.6 153.8L116.4 154.2Q126.6 140 134 128Z'/%3E%3Cpath d='M116.6 91.2Q119.1 107.5 125.6 126.7L134.4 125.3Q134.3 104.9 131.4 88.8Z'/%3E%3Cpath d='M100.9 70.7Q106.9 82.3 118.2 93.9L129.8 86.1Q123.5 71.3 115.1 61.3Z'/%3E%3Cpath d='M57.5 53.5Q77.4 64.9 104.3 73.7L111.7 58.3Q88 42.9 66.5 34.5Z'/%3E%3C/g%3E%3Cg transform='scale(-1 1)'%3E%3Cg fill='%230b3d2e' stroke='%23fff' stroke-width='7' stroke-linejoin='round'%3E%3Cpath d='M201.6 3.1Q206.5 17.2 213.5 34.1L214.5 33.9Q212.7 15.6 210.4 0.9Z'/%3E%3Cpath d='M166.5 -28.9Q181.7 -12.5 202.7 5.1L209.3 -1.1Q192.9 -23.1 177.5 -39.1Z'/%3E%3Cpath d='M138.8 -38.1Q151.8 -31.3 169.4 -27.5L174.6 -40.5Q159.2 -49.9 145.2 -53.9Z'/%3E%3Cpath d='M89.1 -4.8Q116 -17.7 146.1 -38.6L137.9 -53.4Q104.2 -39.1 78.9 -23.2Z'/%3E%3C/g%3E%3Cg fill='%230b3d2e' stroke='%23fff' stroke-width='7' stroke-linejoin='round'%3E%3Cpath d='M201.5 56Q202.8 72.2 205.5 92L206.5 92Q209.2 72.2 210.5 56Z'/%3E%3Cpath d='M173.6 17.9Q185.1 37 202.2 58.4L209.8 53.6Q198.3 28.8 186.4 10.1Z'/%3E%3Cpath d='M145.3 1.1Q158 11.3 176.1 19.8L183.9 8.2Q169 -5.3 154.7 -13.1Z'/%3E%3Cpath d='M90 16.3Q118.2 12.6 151.6 2.3L148.4 -14.3Q113.6 -11.4 86 -4.3Z'/%3E%3C/g%3E%3Cg fill='%230b3d2e' stroke='%23fff' stroke-width='7' stroke-linejoin='round'%3E%3Cpath d='M173.6 97Q171.3 112.6 169.5 131.9L170.5 132.1Q177.5 114 182.4 99Z'/%3E%3Cpath d='M155 58.7Q162 77.7 173.8 99.6L182.2 96.4Q176.4 72.1 169 53.3Z'/%3E%3Cpath d='M132 38Q141.7 49.9 157.1 60.9L166.9 51.1Q155.9 35.7 144 26Z'/%3E%3Cpath d='M78.9 36.4Q104.8 40.9 137.1 40.5L138.9 23.5Q107.4 16.5 81.1 15.6Z'/%3E%3C/g%3E%3Cg fill='%230b3d2e' stroke='%23fff' stroke-width='7' stroke-linejoin='round'%3E%3Cpath d='M126 124Q120.8 137.2 115.6 153.8L116.4 154.2Q126.6 140 134 128Z'/%3E%3Cpath d='M116.6 91.2Q119.1 107.5 125.6 126.7L134.4 125.3Q134.3 104.9 131.4 88.8Z'/%3E%3Cpath d='M100.9 70.7Q106.9 82.3 118.2 93.9L129.8 86.1Q123.5 71.3 115.1 61.3Z'/%3E%3Cpath d='M57.5 53.5Q77.4 64.9 104.3 73.7L111.7 58.3Q88 42.9 66.5 34.5Z'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(66 -34) scale(1.07) translate(-66 34)'%3E%3Cg fill='%230b3d2e' stroke='%23fff' stroke-width='7' stroke-linejoin='round'%3E %3Cpath d='M72.5 -22.8Q103.5 -33.6 136 -56.2L120 -83.8Q84.3 -66.8 59.5 -45.2Z'/%3E %3Cpath d='M118 -62C116 -84 128 -98 146 -98C164 -98 170 -82 162 -68C152 -54 128 -48 118 -62Z'/%3E %3Cg transform='rotate(0 146 -90)'%3E%3Cpath d='M128 -92C112 -112 108 -138 120 -160L142 -170C146 -178 144 -186 137 -191L143 -196C138 -204 132 -207 126 -208L129 -215C118 -222 106 -226 90 -228C140 -246 196 -212 198 -158C199 -124 182 -96 160 -88C148 -84 136 -84 128 -92Z'/%3E %3Cpath d='M116 -138C88 -146 68 -176 78 -216C84 -204 90 -198 97 -196L98 -188C104 -184 110 -182 116 -182L118 -175C126 -172 134 -170 142 -168C142 -152 132 -138 116 -138Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg transform='scale(-1 1) translate(66 -34) scale(.93) translate(-66 34)'%3E%3Cg fill='%230b3d2e' stroke='%23fff' stroke-width='7' stroke-linejoin='round'%3E %3Cpath d='M72.5 -22.8Q103.5 -33.6 136 -56.2L120 -83.8Q84.3 -66.8 59.5 -45.2Z'/%3E %3Cpath d='M118 -62C116 -84 128 -98 146 -98C164 -98 170 -82 162 -68C152 -54 128 -48 118 -62Z'/%3E %3Cg transform='rotate(0 146 -90)'%3E%3Cpath d='M128 -92C112 -112 108 -138 120 -160L142 -170C146 -178 144 -186 137 -191L143 -196C138 -204 132 -207 126 -208L129 -215C118 -222 106 -226 90 -228C140 -246 196 -212 198 -158C199 -124 182 -96 160 -88C148 -84 136 -84 128 -92Z'/%3E %3Cpath d='M116 -138C88 -146 68 -176 78 -216C84 -204 90 -198 97 -196L98 -188C104 -184 110 -182 116 -182L118 -175C126 -172 134 -170 142 -168C142 -152 132 -138 116 -138Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cpath fill='%23fff' stroke='%23fff' stroke-width='14' stroke-linejoin='round' d='M0 -58L10 -62L17 -56L25 -61L31 -50C36 -46 41 -48 44 -58C52 -59 58 -57 63 -52L71 -53L74 -45L83 -45L85 -36L95 -35L96 -26L118 -20C112 -8 108 0 104 8C96 32 74 54 46 62C32 66 16 67 0 67Z'/%3E%3Cg transform='scale(-1 1)'%3E%3Cpath fill='%23fff' stroke='%23fff' stroke-width='14' stroke-linejoin='round' d='M0 -58L10 -62L17 -56L25 -61L31 -50C36 -46 41 -48 44 -58C52 -59 58 -57 63 -52L71 -53L74 -45L83 -45L85 -36L95 -35L96 -26L118 -20C112 -8 108 0 104 8C96 32 74 54 46 62C32 66 16 67 0 67Z'/%3E%3C/g%3E%3Cpath stroke='%230b3d2e' stroke-width='7' stroke-linecap='round' d='M34 -52L36 -66'/%3E%3Cellipse cx='37' cy='-71' rx='7.5' ry='9' fill='%230b3d2e'/%3E%3Cg transform='scale(-1 1)'%3E%3Cpath stroke='%230b3d2e' stroke-width='7' stroke-linecap='round' d='M34 -52L36 -66'/%3E%3Cellipse cx='37' cy='-71' rx='7.5' ry='9' fill='%230b3d2e'/%3E%3C/g%3E%3Cpath fill='%230b3d2e' d='M0 -58L10 -62L17 -56L25 -61L31 -50C36 -46 41 -48 44 -58C52 -59 58 -57 63 -52L71 -53L74 -45L83 -45L85 -36L95 -35L96 -26L118 -20C112 -8 108 0 104 8C96 32 74 54 46 62C32 66 16 67 0 67Z'/%3E%3Cg transform='scale(-1 1)'%3E%3Cpath fill='%230b3d2e' d='M0 -58L10 -62L17 -56L25 -61L31 -50C36 -46 41 -48 44 -58C52 -59 58 -57 63 -52L71 -53L74 -45L83 -45L85 -36L95 -35L96 -26L118 -20C112 -8 108 0 104 8C96 32 74 54 46 62C32 66 16 67 0 67Z'/%3E%3C/g%3E%3Cpath fill='%230b3d2e' d='M-1 -58h2V67h-2z'/%3E%3Cpath fill='%23fff' d='M0 -30A17 17 0 0 1 9.5 1L16 36H-16L-9.5 1A17 17 0 0 1 0 -30Z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/besley-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Every "Message me" button uses this address.
+  window.KV_LINKEDIN = 'https://www.linkedin.com/in/eduvanthrahul/';
+  // The one price, in both currencies.
+  window.KV_PRICE = { inr: '₹2,499', usd: '$79' };
+</script>
+<style>
+@font-face{font-family:Besley;font-weight:600;font-display:swap;src:url(fonts/besley-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Geist;font-weight:400;font-display:swap;src:url(fonts/geist-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Geist;font-weight:600;font-display:swap;src:url(fonts/geist-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Geist Mono';font-weight:400;font-display:swap;src:url(fonts/geist-mono-latin-400-normal.woff2) format('woff2')}
+:root{--gold:#ffbf2f;--pine:#0b3d2e;--pine-2:#14533f;--leaf:#8fd0b0;--sage:#d5e6dc;--red:#cc331c;--refused:#ad2310;--pad:clamp(20px,4.4vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--pine);font:400 18px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{font-family:Besley,Georgia,serif;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(38px,6vw,92px);line-height:1}
+a{color:inherit;text-underline-offset:4px}
+button,input{font:inherit;color:inherit}
+code{font-family:'Geist Mono',ui-monospace,monospace}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn{display:inline-block;padding:17px 28px;border-radius:99px;background:var(--pine);color:#fff;font-weight:600;text-decoration:none;line-height:1.3;white-space:nowrap}
+.btn:hover{background:var(--pine-2)}
+
+.top{display:flex;align-items:center;gap:28px;padding:16px var(--pad);font-weight:600}
+.top .btn{padding:11px 20px;color:#fff}
+.top .btn:hover{text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;margin-right:auto;text-decoration:none}
+.brand svg{width:58px}
+.top a:not(.brand){text-decoration:none}
+.top a:not(.brand):hover{text-decoration:underline}
+
+/* the split: one layout drawn twice, the server's copy clipped at the seam */
+.split{--x:62%;position:relative;overflow:hidden;background:var(--gold)}
+.side{padding:clamp(56px,5vw,76px) var(--pad) clamp(28px,3vw,44px)}
+.server{position:absolute;inset:0;background:var(--pine);color:var(--leaf);clip-path:inset(0 0 0 var(--x))}
+.side h1,.side .h1{font:600 clamp(58px,10.4vw,190px)/.95 Besley,Georgia,serif;letter-spacing:-.05em}
+.side .line{display:block;white-space:nowrap}
+.server .h1{font-family:'Geist Mono',monospace;font-weight:400;letter-spacing:-.06em}
+.rows{margin-top:clamp(28px,3vw,46px);font:400 clamp(14px,1.45vw,21px)/1.3 'Geist Mono',monospace}
+.rows div{display:grid;grid-template-columns:minmax(0,21%) minmax(0,1fr);gap:18px;padding:11px 0;border-top:1.5px solid currentColor}
+.rows span{white-space:nowrap;overflow:hidden}
+.server .rows div{border-color:#8fd0b055}
+.tag{position:absolute;top:16px;font-weight:600;font-size:16px;white-space:nowrap}
+.you .tag{right:calc(100% - var(--x) + 20px)}
+.server .tag{left:calc(var(--x) + 20px)}
+.seam{position:absolute;top:0;bottom:0;left:var(--x);width:56px;margin-left:-28px;cursor:ew-resize;touch-action:pan-y;outline-offset:-6px}
+.seam::before{content:"";position:absolute;inset:0 26px;background:#fff}
+.seam svg{position:absolute;left:0;top:50%;width:56px;margin-top:-28px;background:#fff;border-radius:50%;box-shadow:0 4px 18px #0b3d2e55}
+.pitch{display:flex;align-items:center;gap:22px 32px;padding:26px var(--pad)}
+.pitch p{font-size:20px;line-height:1.4;max-width:54ch;margin-right:auto}
+.pitch b{font:600 30px/1 Besley,serif;white-space:nowrap}
+
+/* the banknote */
+.try{background:var(--pine);color:#fff;padding:clamp(72px,8vw,130px) var(--pad)}
+.try{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,10fr);gap:28px clamp(28px,3.4vw,56px);padding-right:0;overflow:hidden}
+.try>h2{grid-column:1/-1;font-size:clamp(46px,9.4vw,168px);letter-spacing:-.05em;line-height:.92;margin-bottom:clamp(8px,1.5vw,24px)}
+.try>p{grid-column:1;grid-row:2;align-self:end;color:var(--leaf);font-size:16px}
+.try>.note{grid-column:2;border-radius:14px 0 0 14px}
+.note{color:var(--pine);background:var(--gold);border-radius:10px;overflow:hidden;transition:background .25s}
+.note[data-state=refused]{background:#fff}
+.note::before,.note::after{content:"";display:block;height:16px;margin:12px 14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16' fill='none' stroke='%230b3d2e'%3E%3Cpath d='M0 8.0L2 9.9L4 11.5L6 12.9L8 13.7L10 14.0L12 13.7L14 12.9L16 11.5L18 9.9L20 8.0L22 6.1L24 4.5L26 3.1L28 2.3L30 2.0L32 2.3L34 3.1L36 4.5L38 6.1L40 8.0M0 14.0L2 13.7L4 12.9L6 11.5L8 9.9L10 8.0L12 6.1L14 4.5L16 3.1L18 2.3L20 2.0L22 2.3L24 3.1L26 4.5L28 6.1L30 8.0L32 9.9L34 11.5L36 12.9L38 13.7L40 14.0M0 8.0L2 6.1L4 4.5L6 3.1L8 2.3L10 2.0L12 2.3L14 3.1L16 4.5L18 6.1L20 8.0L22 9.9L24 11.5L26 12.9L28 13.7L30 14.0L32 13.7L34 12.9L36 11.5L38 9.9L40 8.0M0 2.0L2 2.3L4 3.1L6 4.5L8 6.1L10 8.0L12 9.9L14 11.5L16 12.9L18 13.7L20 14.0L22 13.7L24 12.9L26 11.5L28 9.9L30 8.0L32 6.1L34 4.5L36 3.1L38 2.3L40 2.0'/%3E%3C/svg%3E") 0 0/40px 16px}
+.face{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3vw,44px)}
+.fields{padding:clamp(18px,2.6vw,44px);padding-right:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fields label{display:block;font-weight:600;font-size:16px}
+.fields input{display:block;width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid var(--pine);border-radius:6px;background:#fff;font:400 16px 'Geist Mono',monospace}
+.fields dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:9px 20px;margin-top:28px;font-size:15px;line-height:1.45}
+.fields dt{font-weight:600}
+.fields dd{font-family:'Geist Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.fields h2,.forge h2{font-size:28px;line-height:1.2;letter-spacing:-.015em;margin-bottom:16px}
+.art{position:relative;min-height:480px;overflow:hidden;margin-right:14px}
+.art svg{position:absolute;width:max(860px,100%);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%)}
+.art path{fill:none;stroke:var(--pine);stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#e-far{stroke-width:.7;opacity:.55}#e-mid{stroke-width:.8;opacity:.8}#e-outer,#e-inner{stroke-width:1.5}
+.art #e-core{fill:var(--pine)}
+.note[data-state=refused] .art path{stroke:var(--red)}
+.note[data-state=refused] .art #e-core{fill:var(--red)}
+.forge{display:grid;grid-template-columns:auto 1fr;gap:14px 32px;align-items:center;padding:22px clamp(18px,2.6vw,44px)}
+.forge h2{margin:0}
+.moves{display:flex;flex-wrap:wrap;gap:9px}
+.moves button{padding:11px 18px;border:1.5px solid var(--pine);border-radius:99px;background:none;font-weight:600;font-size:16px;cursor:pointer}
+.moves button:hover{background:#ffffff80}
+.moves button[aria-pressed=true]{background:var(--pine);color:#fff}
+#result{grid-column:1/-1;min-height:1.5em;overflow-wrap:anywhere}
+.note[data-state=refused] #result strong{color:var(--refused)}
+
+/* folders that stack as you scroll */
+.ask{padding:clamp(80px,9vw,150px) var(--pad);overflow-x:clip}
+.ask>h2{max-width:11ch;font-size:clamp(44px,7.6vw,132px);line-height:.95;letter-spacing:-.045em;margin-bottom:clamp(36px,5vw,72px)}
+.folder{position:sticky;top:calc(16px + var(--i)*18px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);height:min(660px,calc(100vh - 130px));margin-bottom:28px;padding:clamp(28px,3.6vw,56px) 0 0 clamp(24px,3.6vw,56px);border-radius:14px;overflow:hidden;box-shadow:0 -10px 30px -18px #0b3d2e80}
+.folder{margin-left:calc((5 - var(--i))*3.2vw);margin-right:calc(-1*var(--pad));border-radius:14px 0 0 14px}
+.folder:nth-child(3n+2){grid-template-columns:minmax(0,8fr) minmax(0,5fr);padding-left:0;padding-right:clamp(24px,3vw,48px)}
+.folder:nth-child(3n+2) img{order:-1;width:100%;border-radius:0 10px 0 0}
+.folder h3{font-size:clamp(30px,3.7vw,56px);line-height:1.04}
+.folder p{margin-top:22px;max-width:36ch;font-size:19px}
+.folder img{display:block;width:118%;height:auto;max-width:none;border-radius:10px 0 0 0}
+.pine{background:var(--pine);color:#fff}.gold{background:var(--gold)}.sage{background:var(--sage)}.red{background:var(--red);color:#fff}
+
+/* command line */
+.cli{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:0 clamp(28px,4vw,72px);padding:0 0 clamp(80px,9vw,150px) var(--pad)}
+.cli h2{font-size:clamp(38px,4.4vw,72px)}
+.cli .intro{position:sticky;top:40px;align-self:start}
+.cli .intro p{margin-top:22px;font-size:19px}
+.cmds>div{padding:22px var(--pad) 24px 0;border-top:1.5px solid var(--pine)}
+.cmds dd{margin-top:8px;max-width:60ch}
+.cmds dt{font:400 clamp(19px,3.7vw,62px)/1.15 'Geist Mono',monospace;letter-spacing:-.03em}
+
+/* what a thief gets */
+.theft{display:grid;grid-template-columns:62fr 38fr}
+.theft>div{padding:clamp(56px,7vw,110px) var(--pad)}
+.theft .got{background:var(--pine);color:#fff}
+.theft .seen{background:var(--sage)}
+.theft h3{font-size:clamp(24px,2.4vw,36px);margin:36px 0 18px}
+.theft .seen h3{margin-top:0}
+.theft ul{list-style:none;padding:0;display:grid;gap:12px;font-size:20px}
+.got li{display:flex;align-items:center}
+.bar{flex:none;width:min(36%,300px);height:1.1em;margin-right:18px;background:var(--leaf)}
+.got li:nth-child(2) .bar{width:min(48%,430px)}.got li:nth-child(3) .bar{width:min(22%,170px)}
+.seen p{margin-top:28px;font-size:16px}
+
+/* price */
+.buy{background:var(--gold);padding:clamp(64px,7vw,110px) var(--pad)}
+.head{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.big{font:600 clamp(104px,27vw,460px)/.86 Besley,Georgia,serif;letter-spacing:-.065em;margin:clamp(20px,3vw,44px) 0 clamp(36px,5vw,76px) -.03em;white-space:nowrap}
+.cur{display:inline-flex;padding:4px;border:1.5px solid var(--pine);border-radius:99px}
+.cur button{border:0;border-radius:99px;background:none;padding:9px 18px;font-weight:600;font-size:16px;cursor:pointer}
+.cur button[aria-pressed=true]{background:var(--pine);color:#fff}
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:28px 40px;align-items:start}
+.terms strong{display:block}
+
+.faq{padding:clamp(80px,9vw,140px) var(--pad);display:grid;grid-template-columns:5fr 7fr;gap:32px 60px}
+.faq details{border-top:1.5px solid var(--pine)}
+.faq summary{padding:18px 0;font-weight:600;font-size:20px;cursor:pointer}
+.faq details p{padding:0 0 22px;max-width:64ch}
+footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;background:var(--pine);color:#fff;padding:clamp(56px,6vw,96px) var(--pad) 0;overflow:hidden}
+footer strong{display:block;font:600 clamp(52px,10vw,176px)/.95 Besley,Georgia,serif;letter-spacing:-.05em}
+footer p{margin-top:14px;font-size:clamp(20px,2vw,28px);color:var(--gold)}
+footer nav{display:flex;gap:28px;margin:clamp(32px,4vw,60px) 0 40px;font-weight:600}
+footer>svg{display:block;width:clamp(300px,40vw,640px);margin:0 -2vw 3vw 0}
+.try :focus-visible,footer :focus-visible,.pine :focus-visible{outline-color:var(--gold)}
+.note :focus-visible{outline-color:var(--red)}
+
+@media(max-width:900px){
+  .opt{display:none}
+  .pitch{flex-wrap:wrap}.pitch p{flex-basis:100%}
+  .face,.forge,.faq,.theft,.try,.cli{grid-template-columns:minmax(0,1fr)}
+  .face{gap:0}.fields{padding-right:clamp(18px,2.6vw,44px)}
+  .art{min-height:290px;order:-1;margin-inline:14px}.art svg{width:540px}
+  .try>.note,.try>p{grid-column:1;grid-row:auto}.try>p{padding-right:var(--pad)}
+  .cli .intro{position:static;padding:0 var(--pad) 32px 0}
+  .folder,.folder:nth-child(3n+2){position:static;height:auto;grid-template-columns:minmax(0,1fr);margin-bottom:16px;padding:28px 0 0 24px}
+  .folder:nth-child(n){margin-left:0;margin-right:0;border-radius:14px}
+  .folder:nth-child(even){margin-left:24px;margin-right:calc(-1*var(--pad));border-radius:14px 0 0 14px}
+  .folder:nth-child(3n+2) img{order:0;width:118%;margin-left:0;border-radius:10px 0 0 0}
+  .folder .say{padding-right:24px}
+  .terms{grid-template-columns:minmax(0,1fr)}
+  footer{grid-template-columns:minmax(0,1fr)}footer>svg{justify-self:center;width:86vw;margin:0 0 32px}
+}
+@media(max-width:560px){
+  .side h1,.side .h1{font-size:17.5vw}
+  .rows div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .pair,.fields dl{grid-template-columns:minmax(0,1fr)}.fields dl{gap:2px}.fields dd{margin-bottom:9px}
+  .tag{font-size:14px}.you .tag{right:calc(100% - var(--x) + 12px)}.server .tag{left:calc(var(--x) + 12px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.note{transition:none}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Main">
+  <a class="brand" href="#"><svg viewBox="-226 -254 452 418" aria-hidden="true"><g fill="#0b3d2e" stroke="#fff" stroke-width="7" stroke-linejoin="round"><path d="M201.6 3.1Q206.5 17.2 213.5 34.1L214.5 33.9Q212.7 15.6 210.4 0.9Z"/><path d="M166.5 -28.9Q181.7 -12.5 202.7 5.1L209.3 -1.1Q192.9 -23.1 177.5 -39.1Z"/><path d="M138.8 -38.1Q151.8 -31.3 169.4 -27.5L174.6 -40.5Q159.2 -49.9 145.2 -53.9Z"/><path d="M89.1 -4.8Q116 -17.7 146.1 -38.6L137.9 -53.4Q104.2 -39.1 78.9 -23.2Z"/></g><g fill="#0b3d2e" stroke="#fff" stroke-width="7" stroke-linejoin="round"><path d="M201.5 56Q202.8 72.2 205.5 92L206.5 92Q209.2 72.2 210.5 56Z"/><path d="M173.6 17.9Q185.1 37 202.2 58.4L209.8 53.6Q198.3 28.8 186.4 10.1Z"/><path d="M145.3 1.1Q158 11.3 176.1 19.8L183.9 8.2Q169 -5.3 154.7 -13.1Z"/><path d="M90 16.3Q118.2 12.6 151.6 2.3L148.4 -14.3Q113.6 -11.4 86 -4.3Z"/></g><g fill="#0b3d2e" stroke="#fff" stroke-width="7" stroke-linejoin="round"><path d="M173.6 97Q171.3 112.6 169.5 131.9L170.5 132.1Q177.5 114 182.4 99Z"/><path d="M155 58.7Q162 77.7 173.8 99.6L182.2 96.4Q176.4 72.1 169 53.3Z"/><path d="M132 38Q141.7 49.9 157.1 60.9L166.9 51.1Q155.9 35.7 144 26Z"/><path d="M78.9 36.4Q104.8 40.9 137.1 40.5L138.9 23.5Q107.4 16.5 81.1 15.6Z"/></g><g fill="#0b3d2e" stroke="#fff" stroke-width="7" stroke-linejoin="round"><path d="M126 124Q120.8 137.2 115.6 153.8L116.4 154.2Q126.6 140 134 128Z"/><path d="M116.6 91.2Q119.1 107.5 125.6 126.7L134.4 125.3Q134.3 104.9 131.4 88.8Z"/><path d="M100.9 70.7Q106.9 82.3 118.2 93.9L129.8 86.1Q123.5 71.3 115.1 61.3Z"/><path d="M57.5 53.5Q77.4 64.9 104.3 73.7L111.7 58.3Q88 42.9 66.5 34.5Z"/></g><g transform="scale(-1 1)"><g fill="#0b3d2e" stroke="#fff" stroke-width="7" stroke-linejoin="round"><path d="M201.6 3.1Q206.5 17.2 213.5 34.1L214.5 33.9Q212.7 15.6 210.4 0.9Z"/><path d="M166.5 -28.9Q181.7 -12.5 202.7 5.1L209.3 -1.1Q192.9 -23.1 177.5 -39.1Z"/><path d="M138.8 -38.1Q151.8 -31.3 169.4 -27.5L174.6 -40.5Q159.2 -49.9 145.2 -53.9Z"/><path d="M89.1 -4.8Q116 -17.7 146.1 -38.6L137.9 -53.4Q104.2 -39.1 78.9 -23.2Z"/></g><g fill="#0b3d2e" stroke="#fff" stroke-width="7" stroke-linejoin="round"><path d="M201.5 56Q202.8 72.2 205.5 92L206.5 92Q209.2 72.2 210.5 56Z"/><path d="M173.6 17.9Q185.1 37 202.2 58.4L209.8 53.6Q198.3 28.8 186.4 10.1Z"/><path d="M145.3 1.1Q158 11.3 176.1 19.8L183.9 8.2Q169 -5.3 154.7 -13.1Z"/><path d="M90 16.3Q118.2 12.6 151.6 2.3L148.4 -14.3Q113.6 -11.4 86 -4.3Z"/></g><g fill="#0b3d2e" stroke="#fff" stroke-width="7" stroke-linejoin="round"><path d="M173.6 97Q171.3 112.6 169.5 131.9L170.5 132.1Q177.5 114 182.4 99Z"/><path d="M155 58.7Q162 77.7 173.8 99.6L182.2 96.4Q176.4 72.1 169 53.3Z"/><path d="M132 38Q141.7 49.9 157.1 60.9L166.9 51.1Q155.9 35.7 144 26Z"/><path d="M78.9 36.4Q104.8 40.9 137.1 40.5L138.9 23.5Q107.4 16.5 81.1 15.6Z"/></g><g fill="#0b3d2e" stroke="#fff" stroke-width="7" stroke-linejoin="round"><path d="M126 124Q120.8 137.2 115.6 153.8L116.4 154.2Q126.6 140 134 128Z"/><path d="M116.6 91.2Q119.1 107.5 125.6 126.7L134.4 125.3Q134.3 104.9 131.4 88.8Z"/><path d="M100.9 70.7Q106.9 82.3 118.2 93.9L129.8 86.1Q123.5 71.3 115.1 61.3Z"/><path d="M57.5 53.5Q77.4 64.9 104.3 73.7L111.7 58.3Q88 42.9 66.5 34.5Z"/></g></g><g transform="translate(66 -34) scale(1.07) translate(-66 34)"><g fill="#0b3d2e" stroke="#fff" stroke-width="7" stroke-linejoin="round">
+ <path d="M72.5 -22.8Q103.5 -33.6 136 -56.2L120 -83.8Q84.3 -66.8 59.5 -45.2Z"/>
+ <path d="M118 -62C116 -84 128 -98 146 -98C164 -98 170 -82 162 -68C152 -54 128 -48 118 -62Z"/>
+ <g transform="rotate(0 146 -90)"><path d="M128 -92C112 -112 108 -138 120 -160L142 -170C146 -178 144 -186 137 -191L143 -196C138 -204 132 -207 126 -208L129 -215C118 -222 106 -226 90 -228C140 -246 196 -212 198 -158C199 -124 182 -96 160 -88C148 -84 136 -84 128 -92Z"/>
+ <path d="M116 -138C88 -146 68 -176 78 -216C84 -204 90 -198 97 -196L98 -188C104 -184 110 -182 116 -182L118 -175C126 -172 134 -170 142 -168C142 -152 132 -138 116 -138Z"/></g></g></g><g transform="scale(-1 1) translate(66 -34) scale(.93) translate(-66 34)"><g fill="#0b3d2e" stroke="#fff" stroke-width="7" stroke-linejoin="round">
+ <path d="M72.5 -22.8Q103.5 -33.6 136 -56.2L120 -83.8Q84.3 -66.8 59.5 -45.2Z"/>
+ <path d="M118 -62C116 -84 128 -98 146 -98C164 -98 170 -82 162 -68C152 -54 128 -48 118 -62Z"/>
+ <g transform="rotate(0 146 -90)"><path d="M128 -92C112 -112 108 -138 120 -160L142 -170C146 -178 144 -186 137 -191L143 -196C138 -204 132 -207 126 -208L129 -215C118 -222 106 -226 90 -228C140 -246 196 -212 198 -158C199 -124 182 -96 160 -88C148 -84 136 -84 128 -92Z"/>
+ <path d="M116 -138C88 -146 68 -176 78 -216C84 -204 90 -198 97 -196L98 -188C104 -184 110 -182 116 -182L118 -175C126 -172 134 -170 142 -168C142 -152 132 -138 116 -138Z"/></g></g></g><path fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round" d="M0 -58L10 -62L17 -56L25 -61L31 -50C36 -46 41 -48 44 -58C52 -59 58 -57 63 -52L71 -53L74 -45L83 -45L85 -36L95 -35L96 -26L118 -20C112 -8 108 0 104 8C96 32 74 54 46 62C32 66 16 67 0 67Z"/><g transform="scale(-1 1)"><path fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round" d="M0 -58L10 -62L17 -56L25 -61L31 -50C36 -46 41 -48 44 -58C52 -59 58 -57 63 -52L71 -53L74 -45L83 -45L85 -36L95 -35L96 -26L118 -20C112 -8 108 0 104 8C96 32 74 54 46 62C32 66 16 67 0 67Z"/></g><path stroke="#0b3d2e" stroke-width="7" stroke-linecap="round" d="M34 -52L36 -66"/><ellipse cx="37" cy="-71" rx="7.5" ry="9" fill="#0b3d2e"/><g transform="scale(-1 1)"><path stroke="#0b3d2e" stroke-width="7" stroke-linecap="round" d="M34 -52L36 -66"/><ellipse cx="37" cy="-71" rx="7.5" ry="9" fill="#0b3d2e"/></g><path fill="#0b3d2e" d="M0 -58L10 -62L17 -56L25 -61L31 -50C36 -46 41 -48 44 -58C52 -59 58 -57 63 -52L71 -53L74 -45L83 -45L85 -36L95 -35L96 -26L118 -20C112 -8 108 0 104 8C96 32 74 54 46 62C32 66 16 67 0 67Z"/><g transform="scale(-1 1)"><path fill="#0b3d2e" d="M0 -58L10 -62L17 -56L25 -61L31 -50C36 -46 41 -48 44 -58C52 -59 58 -57 63 -52L71 -53L74 -45L83 -45L85 -36L95 -35L96 -26L118 -20C112 -8 108 0 104 8C96 32 74 54 46 62C32 66 16 67 0 67Z"/></g><path fill="#0b3d2e" d="M-1 -58h2V67h-2z"/><path fill="#fff" d="M0 -30A17 17 0 0 1 9.5 1L16 36H-16L-9.5 1A17 17 0 0 1 0 -30Z"/></svg>Hushcrab</a>
+  <a class="opt" href="#product">Product</a><a class="opt" href="#security">Security</a><a class="opt" href="#price">Price</a><a class="btn small" href="#price">Buy Hushcrab</a>
+</nav>
+
+<header>
+  <div class="split" id="split">
+    <div class="side you">
+      <span class="tag">You see</span>
+      <h1><span class="line">Only you</span> <span class="line">can read</span> <span class="line">this.</span></h1>
+      <div class="rows" id="plain"></div>
+    </div>
+    <div class="side server" aria-hidden="true">
+      <span class="tag">Your server sees</span>
+      <div class="h1" id="cipher-h1"></div>
+      <div class="rows" id="cipher"></div>
+    </div>
+    <div class="seam" id="seam" role="slider" tabindex="0" aria-label="Drag to compare what you see with what your server sees" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62"><svg viewBox="0 0 56 56" fill="none" stroke="#0b3d2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 20l-8 8 8 8M35 20l8 8-8 8"/></svg></div>
+  </div>
+  <div class="pitch">
+    <p>Hushcrab keeps your team's API keys and environment variables on your own server, encrypted before they get there.</p>
+    <b data-price></b><a class="btn" href="#price">Buy it once</a>
+  </div>
+</header>
+
+<main>
+<section class="try">
+  <h2>Go on, forge one</h2>
+  <section class="note" id="note" aria-label="Try it: encrypt a secret, then try to forge it">
+    <div class="face">
+      <div class="fields">
+        <h2>Type a secret</h2>
+        <div class="pair">
+          <label>Name<input id="s-name" value="PAYMENTS_API_KEY" maxlength="40" autocomplete="off" spellcheck="false"></label>
+          <label>Value<input id="s-value" value="not-a-real-key" maxlength="60" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <dl>
+          <dt>Server stores</dt><dd id="r-value"></dd>
+          <dt>Under the name</dt><dd id="r-name"></dd>
+          <dt>Environment</dt><dd id="r-env"></dd>
+          <dt>Version</dt><dd id="r-version"></dd>
+        </dl>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 1000 1000"><path id="e-far"/><path id="e-mid"/><g transform="translate(290 290) scale(4.2)"><path id="e-outer"/><path id="e-inner"/><path id="e-core"/></g></svg>
+      </div>
+    </div>
+    <div class="forge">
+      <h2>Now try to forge it</h2>
+      <div class="moves">
+        <button type="button" data-attack="flip" aria-pressed="false">Change one bit</button>
+        <button type="button" data-attack="move" aria-pressed="false">Move it to staging</button>
+        <button type="button" data-attack="relabel" aria-pressed="false">Swap in the old value</button>
+        <button type="button" data-attack="none" aria-pressed="false">Leave it alone</button>
+      </div>
+      <p id="result" aria-live="polite"></p>
+    </div>
+  </section>
+  <p>Both demos run Hushcrab's own encryption code in your browser, and nothing you type leaves this page. The engraving is drawn from the encrypted record, so any change redraws it.</p>
+</section>
+
+<section class="ask" id="product">
+  <h2>Questions your .env file can’t answer</h2>
+  <div>
+    <article class="folder pine" style="--i:0"><div class="say"><h3>Why did it work in staging and break in production?</h3><p>Compare lines up every secret name across your environments and points at the ones that are missing.</p></div><img src="img/compare.webp" width="1600" height="1160" loading="lazy" alt="Compare page: ten secret names across three environments, three missing somewhere"></article>
+    <article class="folder gold" style="--i:1"><div class="say"><h3>Who can read production right now?</h3><p>The access map draws one line for every key held, by people and by deploy tokens. Pick a name and follow it.</p></div><img src="img/access-map.webp" width="1600" height="1160" loading="lazy" alt="Access map: lines from people and tokens to the environments they hold keys for"></article>
+    <article class="folder sage" style="--i:2"><div class="say"><h3>Jonah is leaving. What do we have to change?</h3><p>You get a checklist of the keys to rotate and the exact values they could read. Tick it off or export it.</p></div><img src="img/offboarding.webp" width="1600" height="1160" loading="lazy" alt="Offboarding checklist for a team member who can read 17 secrets"></article>
+    <article class="folder red" style="--i:3"><div class="say"><h3>Would we notice if a token was stolen?</h3><p>Plant a decoy token in a backup or a wiki page. It returns fake secrets, and tells you when someone tries it.</p></div><img src="img/tripwires.webp" width="1600" height="1160" loading="lazy" alt="Tripwires page: one decoy token has been used and shows an alert"></article>
+    <article class="folder pine" style="--i:4"><div class="say"><h3>Which of our secrets are bad ones?</h3><p>Health checks for weak values, live keys in the wrong environment and references that point nowhere. It runs on your device.</p></div><img src="img/health.webp" width="1600" height="1160" loading="lazy" alt="Health page listing problems found in a project"></article>
+    <article class="folder gold" style="--i:5"><div class="say"><h3>What if someone forgets their master password?</h3><p>Choose guardians from your team. In this setup any two of three can help you back in, and none of them can do it alone.</p></div><img src="img/guardians.webp" width="1508" height="1216" loading="lazy" alt="Choosing three guardians, any two of whom can restore access"></article>
+  </div>
+</section>
+
+<section class="cli">
+  <div class="intro"><h2>Your deploys use it too</h2>
+  <p>The <code>kv</code> command fetches encrypted secrets and opens them on the machine that needs them.</p></div>
+  <dl class="cmds">
+      <div><dt>kv run -- npm start</dt><dd>Start any program with its secrets as environment variables, with no .env file on disk.</dd></div>
+      <div><dt>kv run --redact -- ./deploy.sh</dt><dd>Mask secret values if the program prints them.</dd></div>
+      <div><dt>kv scan --history</dt><dd>Search your whole git history for the real values, not just things that look like keys.</dd></div>
+      <div><dt>kv hook install</dt><dd>Scan every commit before it is made.</dd></div>
+      <div><dt>kv lock &amp;&amp; kv verify</dt><dd>Record the current state in a file you commit, then catch a server that serves older secrets or leaves some out.</dd></div>
+    </dl>
+</section>
+
+<section class="theft" id="security">
+  <div class="got">
+    <h2>Someone steals your database</h2>
+    <h3>They can’t read</h3>
+    <ul><li><span class="bar"></span>Secret names</li><li><span class="bar"></span>Secret values</li><li><span class="bar"></span>Notes</li><li><span class="bar"></span>The keys that open them</li></ul>
+  </div>
+  <div class="seen">
+    <h3>They can see</h3>
+    <ul><li>Project and environment names</li><li>Members’ email addresses</li><li>When secrets were read or changed</li><li>Roughly how long they are</li></ul>
+    <p><strong>Know the limit.</strong> The web app is delivered by the server, so someone who takes over the server itself could change the web app. Using only the <code>kv</code> command avoids that. Hushcrab has not had an independent security audit.</p>
+  </div>
+</section>
+
+<section class="buy" id="price">
+  <div class="head"><h2>One plan. Pay once.</h2>
+    <div class="cur" role="group" aria-label="Currency"><button type="button" data-cur="inr">India, ₹</button><button type="button" data-cur="usd">International, $</button></div></div>
+  <div class="big" data-price aria-live="polite"></div>
+  <div class="terms">
+    <p><strong>Everyone on one server</strong>Every feature, with no charge per person.</p>
+    <p><strong>Hushcrab 3, for good</strong>No end date. Works on every 3.x release.</p>
+    <p><strong>Bug fixes and support</strong>Help with installing and using it. A future Hushcrab 4 would be a separate purchase.</p>
+    <a class="btn" data-linkedin href="#price">Message me on LinkedIn</a>
+  </div>
+</section>
+
+<section class="faq">
+  <h2>Before you buy</h2>
+  <div>
+    <details><summary>What do I receive?</summary><p>The Hushcrab Docker app and a licence key for your server. You enter the key during installation.</p></details>
+    <details><summary>What do I need to run it?</summary><p>A Linux server or a Mac with Docker. The installer sets up the app and its database.</p></details>
+    <details><summary>Does it contact you after I install it?</summary><p>No. The licence key is checked on your own server, and Hushcrab sends nothing about you or your use to the seller.</p></details>
+    <details><summary>Can you recover my secrets if I lose my password?</summary><p>No, and neither can your server. Keep your recovery key safe, or set up guardians in your team.</p></details>
+    <details><summary>Can I try something first?</summary><p>The banknote at the top of this page runs the real encryption. There is also a separate <a href="https://github.com/eduvanthrahul-afk/keyvault-secrets-manager">free edition</a> with the basic features.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="bye"><strong>Hushcrab</strong><p>It won’t say a word.</p><nav aria-label="Footer"><a data-linkedin href="#price">LinkedIn</a><a href="https://github.com/eduvanthrahul-afk/keyvault-secrets-manager">Free edition</a></nav></div><svg viewBox="-226 -254 452 418" aria-hidden="true"><g fill="#ffbf2f" stroke="#0b3d2e" stroke-width="4" stroke-linejoin="round"><path d="M201.6 3.1Q206.5 17.2 213.5 34.1L214.5 33.9Q212.7 15.6 210.4 0.9Z"/><path d="M166.5 -28.9Q181.7 -12.5 202.7 5.1L209.3 -1.1Q192.9 -23.1 177.5 -39.1Z"/><path d="M138.8 -38.1Q151.8 -31.3 169.4 -27.5L174.6 -40.5Q159.2 -49.9 145.2 -53.9Z"/><path d="M89.1 -4.8Q116 -17.7 146.1 -38.6L137.9 -53.4Q104.2 -39.1 78.9 -23.2Z"/></g><g fill="#ffbf2f" stroke="#0b3d2e" stroke-width="4" stroke-linejoin="round"><path d="M201.5 56Q202.8 72.2 205.5 92L206.5 92Q209.2 72.2 210.5 56Z"/><path d="M173.6 17.9Q185.1 37 202.2 58.4L209.8 53.6Q198.3 28.8 186.4 10.1Z"/><path d="M145.3 1.1Q158 11.3 176.1 19.8L183.9 8.2Q169 -5.3 154.7 -13.1Z"/><path d="M90 16.3Q118.2 12.6 151.6 2.3L148.4 -14.3Q113.6 -11.4 86 -4.3Z"/></g><g fill="#ffbf2f" stroke="#0b3d2e" stroke-width="4" stroke-linejoin="round"><path d="M173.6 97Q171.3 112.6 169.5 131.9L170.5 132.1Q177.5 114 182.4 99Z"/><path d="M155 58.7Q162 77.7 173.8 99.6L182.2 96.4Q176.4 72.1 169 53.3Z"/><path d="M132 38Q141.7 49.9 157.1 60.9L166.9 51.1Q155.9 35.7 144 26Z"/><path d="M78.9 36.4Q104.8 40.9 137.1 40.5L138.9 23.5Q107.4 16.5 81.1 15.6Z"/></g><g fill="#ffbf2f" stroke="#0b3d2e" stroke-width="4" stroke-linejoin="round"><path d="M126 124Q120.8 137.2 115.6 153.8L116.4 154.2Q126.6 140 134 128Z"/><path d="M116.6 91.2Q119.1 107.5 125.6 126.7L134.4 125.3Q134.3 104.9 131.4 88.8Z"/><path d="M100.9 70.7Q106.9 82.3 118.2 93.9L129.8 86.1Q123.5 71.3 115.1 61.3Z"/><path d="M57.5 53.5Q77.4 64.9 104.3 73.7L111.7 58.3Q88 42.9 66.5 34.5Z"/></g><g transform="scale(-1 1)"><g fill="#ffbf2f" stroke="#0b3d2e" stroke-width="4" stroke-linejoin="round"><path d="M201.6 3.1Q206.5 17.2 213.5 34.1L214.5 33.9Q212.7 15.6 210.4 0.9Z"/><path d="M166.5 -28.9Q181.7 -12.5 202.7 5.1L209.3 -1.1Q192.9 -23.1 177.5 -39.1Z"/><path d="M138.8 -38.1Q151.8 -31.3 169.4 -27.5L174.6 -40.5Q159.2 -49.9 145.2 -53.9Z"/><path d="M89.1 -4.8Q116 -17.7 146.1 -38.6L137.9 -53.4Q104.2 -39.1 78.9 -23.2Z"/></g><g fill="#ffbf2f" stroke="#0b3d2e" stroke-width="4" stroke-linejoin="round"><path d="M201.5 56Q202.8 72.2 205.5 92L206.5 92Q209.2 72.2 210.5 56Z"/><path d="M173.6 17.9Q185.1 37 202.2 58.4L209.8 53.6Q198.3 28.8 186.4 10.1Z"/><path d="M145.3 1.1Q158 11.3 176.1 19.8L183.9 8.2Q169 -5.3 154.7 -13.1Z"/><path d="M90 16.3Q118.2 12.6 151.6 2.3L148.4 -14.3Q113.6 -11.4 86 -4.3Z"/></g><g fill="#ffbf2f" stroke="#0b3d2e" stroke-width="4" stroke-linejoin="round"><path d="M173.6 97Q171.3 112.6 169.5 131.9L170.5 132.1Q177.5 114 182.4 99Z"/><path d="M155 58.7Q162 77.7 173.8 99.6L182.2 96.4Q176.4 72.1 169 53.3Z"/><path d="M132 38Q141.7 49.9 157.1 60.9L166.9 51.1Q155.9 35.7 144 26Z"/><path d="M78.9 36.4Q104.8 40.9 137.1 40.5L138.9 23.5Q107.4 16.5 81.1 15.6Z"/></g><g fill="#ffbf2f" stroke="#0b3d2e" stroke-width="4" stroke-linejoin="round"><path d="M126 124Q120.8 137.2 115.6 153.8L116.4 154.2Q126.6 140 134 128Z"/><path d="M116.6 91.2Q119.1 107.5 125.6 126.7L134.4 125.3Q134.3 104.9 131.4 88.8Z"/><path d="M100.9 70.7Q106.9 82.3 118.2 93.9L129.8 86.1Q123.5 71.3 115.1 61.3Z"/><path d="M57.5 53.5Q77.4 64.9 104.3 73.7L111.7 58.3Q88 42.9 66.5 34.5Z"/></g></g><g fill="#ffbf2f"><path fill-rule="evenodd" d="M0 -246C30 -246 50 -230 50 -208C50 -190 34 -177 12 -174L12 -168H17V-157H9V-91Q0 -84 -9 -91V-157H-17V-168H-12L-12 -174C-34 -177 -50 -190 -50 -208C-50 -230 -30 -246 0 -246ZM0 -228C-18 -228 -30 -220 -30 -208S-18 -189 0 -189S30 -196 30 -208S18 -228 0 -228Z"/><path d="M7 -128H29V-116H22V-109H29V-96H7Z"/></g><g transform="translate(66 -34) scale(1.07) translate(-66 34)"><g fill="#ffbf2f" stroke="#0b3d2e" stroke-width="4" stroke-linejoin="round">
+ <path d="M72.5 -22.8Q103.5 -33.6 136 -56.2L120 -83.8Q84.3 -66.8 59.5 -45.2Z"/>
+ <path d="M118 -62C116 -84 128 -98 146 -98C164 -98 170 -82 162 -68C152 -54 128 -48 118 -62Z"/>
+ <g transform="rotate(-23 146 -90)"><path d="M128 -92C112 -112 108 -138 120 -160L142 -170C146 -178 144 -186 137 -191L143 -196C138 -204 132 -207 126 -208L129 -215C118 -222 106 -226 90 -228C140 -246 196 -212 198 -158C199 -124 182 -96 160 -88C148 -84 136 -84 128 -92Z"/>
+ <path d="M116 -138C88 -146 68 -176 78 -216C84 -204 90 -198 97 -196L98 -188C104 -184 110 -182 116 -182L118 -175C126 -172 134 -170 142 -168C142 -152 132 -138 116 -138Z"/></g></g><g fill="#0b3d2e"><g transform="rotate(-23 146 -90)"><path d="M186 -172Q180 -147.7 164 -112Q180 -144.3 186 -172Z"/><path d="M180 -161Q172 -138.6 159 -109Q172 -135.4 180 -161Z"/><path d="M174 -150Q164 -129.5 154 -106Q164 -126.5 174 -150Z"/><path d="M168 -139Q156 -120.3 149 -103Q156 -117.7 168 -139Z"/><path d="M162 -128Q148 -111.2 144 -100Q148 -108.8 162 -128Z"/>
+  <path d="M88 -196Q92 -169.6 114 -150Q92 -166.4 88 -196Z"/><path d="M96 -186Q102 -169.3 118 -157Q102 -166.7 96 -186Z"/></g>
+  <path d="M84 -48Q104 -57.7 122 -72Q104 -54.3 84 -48Z"/><path d="M80 -40Q104 -47.4 122 -62Q104 -44.6 80 -40Z"/><path d="M128 -78Q138 -91.5 156 -86Q138 -88.5 128 -78Z"/></g></g><g transform="scale(-1 1) translate(66 -34) scale(.93) translate(-66 34)"><g fill="#ffbf2f" stroke="#0b3d2e" stroke-width="4" stroke-linejoin="round">
+ <path d="M72.5 -22.8Q103.5 -33.6 136 -56.2L120 -83.8Q84.3 -66.8 59.5 -45.2Z"/>
+ <path d="M118 -62C116 -84 128 -98 146 -98C164 -98 170 -82 162 -68C152 -54 128 -48 118 -62Z"/>
+ <g transform="rotate(-29 146 -90)"><path d="M128 -92C112 -112 108 -138 120 -160L142 -170C146 -178 144 -186 137 -191L143 -196C138 -204 132 -207 126 -208L129 -215C118 -222 106 -226 90 -228C140 -246 196 -212 198 -158C199 -124 182 -96 160 -88C148 -84 136 -84 128 -92Z"/>
+ <path d="M116 -138C88 -146 68 -176 78 -216C84 -204 90 -198 97 -196L98 -188C104 -184 110 -182 116 -182L118 -175C126 -172 134 -170 142 -168C142 -152 132 -138 116 -138Z"/></g></g><g fill="#0b3d2e"><g transform="rotate(-29 146 -90)"><path d="M186 -172Q180 -147.7 164 -112Q180 -144.3 186 -172Z"/><path d="M180 -161Q172 -138.6 159 -109Q172 -135.4 180 -161Z"/><path d="M174 -150Q164 -129.5 154 -106Q164 -126.5 174 -150Z"/><path d="M168 -139Q156 -120.3 149 -103Q156 -117.7 168 -139Z"/><path d="M162 -128Q148 -111.2 144 -100Q148 -108.8 162 -128Z"/>
+  <path d="M88 -196Q92 -169.6 114 -150Q92 -166.4 88 -196Z"/><path d="M96 -186Q102 -169.3 118 -157Q102 -166.7 96 -186Z"/></g>
+  <path d="M84 -48Q104 -57.7 122 -72Q104 -54.3 84 -48Z"/><path d="M80 -40Q104 -47.4 122 -62Q104 -44.6 80 -40Z"/><path d="M128 -78Q138 -91.5 156 -86Q138 -88.5 128 -78Z"/></g></g><path fill="#0b3d2e" stroke="#0b3d2e" stroke-width="8" stroke-linejoin="round" d="M0 -58L10 -62L17 -56L25 -61L31 -50C36 -46 41 -48 44 -58C52 -59 58 -57 63 -52L71 -53L74 -45L83 -45L85 -36L95 -35L96 -26L118 -20C112 -8 108 0 104 8C96 32 74 54 46 62C32 66 16 67 0 67Z"/><g transform="scale(-1 1)"><path fill="#0b3d2e" stroke="#0b3d2e" stroke-width="8" stroke-linejoin="round" d="M0 -58L10 -62L17 -56L25 -61L31 -50C36 -46 41 -48 44 -58C52 -59 58 -57 63 -52L71 -53L74 -45L83 -45L85 -36L95 -35L96 -26L118 -20C112 -8 108 0 104 8C96 32 74 54 46 62C32 66 16 67 0 67Z"/></g><path stroke="#ffbf2f" stroke-width="7" stroke-linecap="round" d="M34 -52L36 -66"/><ellipse cx="37" cy="-71" rx="7.5" ry="9" fill="#ffbf2f"/><g transform="scale(-1 1)"><path stroke="#ffbf2f" stroke-width="7" stroke-linecap="round" d="M34 -52L36 -66"/><ellipse cx="37" cy="-71" rx="7.5" ry="9" fill="#ffbf2f"/></g><path fill="#ffbf2f" d="M0 -58L10 -62L17 -56L25 -61L31 -50C36 -46 41 -48 44 -58C52 -59 58 -57 63 -52L71 -53L74 -45L83 -45L85 -36L95 -35L96 -26L118 -20C112 -8 108 0 104 8C96 32 74 54 46 62C32 66 16 67 0 67Z"/><g transform="scale(-1 1)"><path fill="#ffbf2f" d="M0 -58L10 -62L17 -56L25 -61L31 -50C36 -46 41 -48 44 -58C52 -59 58 -57 63 -52L71 -53L74 -45L83 -45L85 -36L95 -35L96 -26L118 -20C112 -8 108 0 104 8C96 32 74 54 46 62C32 66 16 67 0 67Z"/></g><path fill="#ffbf2f" d="M-1 -58h2V67h-2z"/><path fill="#0b3d2e" d="M34 -22C48 -18 62 -20 76 -28C64 -12 46 -10 34 -22Z"/><g transform="scale(-1 1)"><path fill="#0b3d2e" d="M34 -22C48 -18 62 -20 76 -28C64 -12 46 -10 34 -22Z"/></g><g fill="#0b3d2e"><path d="M100 -14Q87 -10.9 70 -8Q87 -7.1 100 -14Z"/><path d="M99 -5.8Q82 -2.7 61 0.2Q82 1.1 99 -5.8Z"/><path d="M95 2.4Q76 5.5 53 8.4Q76 9.3 95 2.4Z"/><path d="M90 10.6Q71 13.7 48 16.6Q71 17.5 90 10.6Z"/><path d="M83 18.8Q65.5 21.9 44 24.8Q65.5 25.7 83 18.8Z"/><path d="M75 27Q60 30.1 41 33Q60 33.9 75 27Z"/><path d="M65 35.2Q53.5 38.3 38 41.2Q53.5 42.1 65 35.2Z"/><path d="M54 43.4Q46.5 46.5 35 49.4Q46.5 50.3 54 43.4Z"/><path d="M41 51.6Q37.5 54.7 30 57.6Q37.5 58.5 41 51.6Z"/><circle cx="42" cy="-38" r="1.7"/><circle cx="52" cy="-42" r="1.7"/><circle cx="62" cy="-38" r="1.7"/><circle cx="50" cy="-32" r="1.7"/><circle cx="72" cy="-34" r="1.7"/><circle cx="8" cy="-46" r="1.7"/><circle cx="18" cy="-44" r="1.7"/><circle cx="28" cy="-38" r="1.7"/><circle cx="30" cy="-24" r="1.7"/><circle cx="40" cy="2" r="1.7"/><circle cx="34" cy="14" r="1.7"/><circle cx="44" cy="12" r="1.7"/><circle cx="33" cy="-4" r="1.7"/></g><g transform="scale(-1 1)"><g fill="#0b3d2e"><path d="M100 -14Q87 -10.9 70 -8Q87 -7.1 100 -14Z"/><path d="M99 -5.8Q82 -2.7 61 0.2Q82 1.1 99 -5.8Z"/><path d="M95 2.4Q76 5.5 53 8.4Q76 9.3 95 2.4Z"/><path d="M90 10.6Q71 13.7 48 16.6Q71 17.5 90 10.6Z"/><path d="M83 18.8Q65.5 21.9 44 24.8Q65.5 25.7 83 18.8Z"/><path d="M75 27Q60 30.1 41 33Q60 33.9 75 27Z"/><path d="M65 35.2Q53.5 38.3 38 41.2Q53.5 42.1 65 35.2Z"/><path d="M54 43.4Q46.5 46.5 35 49.4Q46.5 50.3 54 43.4Z"/><path d="M41 51.6Q37.5 54.7 30 57.6Q37.5 58.5 41 51.6Z"/><circle cx="42" cy="-38" r="1.7"/><circle cx="52" cy="-42" r="1.7"/><circle cx="62" cy="-38" r="1.7"/><circle cx="50" cy="-32" r="1.7"/><circle cx="72" cy="-34" r="1.7"/><circle cx="8" cy="-46" r="1.7"/><circle cx="18" cy="-44" r="1.7"/><circle cx="28" cy="-38" r="1.7"/><circle cx="30" cy="-24" r="1.7"/><circle cx="40" cy="2" r="1.7"/><circle cx="34" cy="14" r="1.7"/><circle cx="44" cy="12" r="1.7"/><circle cx="33" cy="-4" r="1.7"/></g></g><g fill="#0b3d2e"><path d="M94.4 -16.8Q113 -27.8 133.3 -38.2Q113 -24.2 94.4 -16.8Z"/><path d="M147.4 -41.2Q157 -37.9 167.5 -33.2Q157 -34.9 147.4 -41.2Z"/><path d="M178.1 -26.5Q189 -15.1 200.9 -2.4Q189 -12.9 178.1 -26.5Z"/><path d="M99.2 6.8Q119 2.2 140.7 -1.2Q119 5.8 99.2 6.8Z"/><path d="M155.4 0.2Q165 6.1 175.5 13.6Q165 9.1 155.4 0.2Z"/><path d="M184.7 22.6Q193 35.9 202.1 50.7Q193 38.1 184.7 22.6Z"/><path d="M90.4 30.1Q109 31.2 129.3 34.1Q109 34.8 90.4 30.1Z"/><path d="M142.3 38.9Q150 46.1 158.4 55Q150 49.1 142.3 38.9Z"/><path d="M164.9 64.6Q170 77.9 175.6 92.7Q170 80.1 164.9 64.6Z"/><path d="M70.3 51Q85 57.2 101.1 65.7Q85 60.8 70.3 51Z"/><path d="M110.9 72.9Q116 80.1 121.6 89Q116 83.1 110.9 72.9Z"/><path d="M125.1 97.5Q127 108.9 129.1 121.6Q127 111.1 125.1 97.5Z"/></g><g transform="scale(-1 1)"><g fill="#0b3d2e"><path d="M94.4 -16.8Q113 -27.8 133.3 -38.2Q113 -24.2 94.4 -16.8Z"/><path d="M147.4 -41.2Q157 -37.9 167.5 -33.2Q157 -34.9 147.4 -41.2Z"/><path d="M178.1 -26.5Q189 -15.1 200.9 -2.4Q189 -12.9 178.1 -26.5Z"/><path d="M99.2 6.8Q119 2.2 140.7 -1.2Q119 5.8 99.2 6.8Z"/><path d="M155.4 0.2Q165 6.1 175.5 13.6Q165 9.1 155.4 0.2Z"/><path d="M184.7 22.6Q193 35.9 202.1 50.7Q193 38.1 184.7 22.6Z"/><path d="M90.4 30.1Q109 31.2 129.3 34.1Q109 34.8 90.4 30.1Z"/><path d="M142.3 38.9Q150 46.1 158.4 55Q150 49.1 142.3 38.9Z"/><path d="M164.9 64.6Q170 77.9 175.6 92.7Q170 80.1 164.9 64.6Z"/><path d="M70.3 51Q85 57.2 101.1 65.7Q85 60.8 70.3 51Z"/><path d="M110.9 72.9Q116 80.1 121.6 89Q116 83.1 110.9 72.9Z"/><path d="M125.1 97.5Q127 108.9 129.1 121.6Q127 111.1 125.1 97.5Z"/></g></g><path fill="#0b3d2e" d="M0 -30A17 17 0 0 1 9.5 1L16 36H-16L-9.5 1A17 17 0 0 1 0 -30Z"/></svg></footer>
+
+<script src="note.js"></script>
+<script>
+(() => {
+  const all = (s) => document.querySelectorAll(s);
+  all('[data-linkedin]').forEach((a) => { a.href = KV_LINKEDIN; a.target = '_blank'; a.rel = 'noopener'; });
+  const setCurrency = (cur) => {
+    all('[data-price]').forEach((e) => { e.textContent = KV_PRICE[cur]; });
+    all('[data-cur]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cur === cur)));
+  };
+  all('[data-cur]').forEach((b) => b.addEventListener('click', () => setCurrency(b.dataset.cur)));
+  setCurrency(/^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'inr' : 'usd');
+})();
+</script>
+</body>
+</html>
